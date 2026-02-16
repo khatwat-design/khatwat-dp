@@ -1,0 +1,35 @@
+﻿:root {
+  --kht-primary: #ff6b00;
+  --kht-primary-dark: #e05f00;
+}
+
+body.kht-theme .btn-primary,
+body.kht-theme .btn-primary:focus,
+body.kht-theme .btn-primary:active,
+body.kht-theme .btn-primary:visited,
+body.kht-theme .btn-primary:focus-visible,
+body.kht-theme .btn-primary:active:focus {
+  background-color: var(--kht-primary) !important;
+  border-color: var(--kht-primary) !important;
+}
+
+body.kht-theme .btn-primary:hover {
+  background-color: var(--kht-primary-dark) !important;
+  border-color: var(--kht-primary-dark) !important;
+}
+
+body.kht-theme .text-primary {
+  color: var(--kht-primary) !important;
+}
+
+body.kht-theme .bg-primary {
+  background-color: var(--kht-primary) !important;
+}
+
+body.kht-theme .border-primary {
+  border-color: var(--kht-primary) !important;
+}
+
+body.kht-theme .link-primary {
+  color: var(--kht-primary) !important;
+}

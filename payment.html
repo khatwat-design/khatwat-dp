@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FF6B00" />
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '907032049016115');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=907032049016115&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <title>الدفع | خطوات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
+          <img class="brand-logo" src="/assets/img/logo.png" alt="خطوات" />
+          <span class="sr-only">خطوات</span>
+        </a>
+        <nav class="header-actions" aria-label="روابط سريعة">
+          <a class="btn btn-ghost" href="form.html">تعديل البيانات</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <section class="section">
+        <div class="container narrow">
+          <header class="section-header">
+            <h1 class="page-title">صفحة الدفع</h1>
+            <p class="page-subtitle">راجع بياناتك ثم أتمم الدفع لإرسال الخطة خلال 24 ساعة.</p>
+          </header>
+
+          <div class="card">
+            <div class="summary" aria-label="ملخص الطلب">
+              <div class="summary-row">
+                <div class="summary-label">الاسم</div>
+                <div id="sumName" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">البريد الإلكتروني</div>
+                <div id="sumEmail" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">رقم الهاتف</div>
+                <div id="sumPhone" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">التخصص</div>
+                <div id="sumSpec" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">الباقة</div>
+                <div id="sumPackage" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">السعر</div>
+                <div id="sumPrice" class="summary-value">—</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">نوع الخطة</div>
+                <div class="summary-value">خطة محتوى شهرية (Google Sheets)</div>
+              </div>
+            </div>
+
+            <div class="transfer-box" aria-label="طريقة الدفع">
+              <div class="transfer-title">الدفع عبر تحويل</div>
+              <div class="transfer-sub">اتبع الخطوات التالية لإتمام الدفع:</div>
+              <ol class="transfer-steps">
+                <li>حوّل المبلغ عبر زين كاش أو سوبر كي إلى الرقم التالي.</li>
+                <li>التقط صورة واضحة لإثبات التحويل.</li>
+                <li>ارفع الصورة في الأسفل ثم اضغط “إرسال إثبات التحويل”.</li>
+              </ol>
+              <div class="transfer-number" dir="ltr">07858328728</div>
+              <div class="transfer-note">ملاحظة: تأكد أن الصورة واضحة وتُظهر رقم العملية أو تفاصيل التحويل.</div>
+            </div>
+
+            <form id="paymentProofForm" class="upload" novalidate>
+              <div class="field">
+                <label for="proofFile">صورة إثبات التحويل</label>
+                <input id="proofFile" name="proofFile" type="file" accept="image/*" required />
+                <div class="field-hint" data-error-for="proofFile"></div>
+              </div>
+
+              <div id="proofPreview" class="upload-preview" hidden></div>
+
+              <div class="payment-actions">
+                <button id="submitProofBtn" class="btn btn-primary btn-lg btn-glow" type="submit">إرسال إثبات التحويل</button>
+                <a class="btn btn-ghost" href="form.html">تعديل البيانات</a>
+              </div>
+
+              <div id="paymentStatus" class="status" role="status" aria-live="polite"></div>
+
+              <div class="fineprint">
+                سيتم مراجعة التحويل ثم تأكيد الطلب وإرسال رابط الخطة إلى بريدك خلال 24 ساعة.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-right">
+          <div class="footer-title">خطوات</div>
+          <div class="footer-meta">الدعم: <a href="mailto:dp@khtwat.com">dp@khtwat.com</a> · <span dir="ltr">9647858328728</span></div>
+        </div>
+        <div class="footer-left">جميع الحقوق محفوظة © <span id="year"></span></div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js?v=20260120" defer></script>
+  </body>
+</html>
+

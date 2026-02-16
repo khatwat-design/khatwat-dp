@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/admin/assets/logo.png" alt="الشعار" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-link" data-target="dashboard">نظرة عامة</a>
+        <a href="#stores" class="nav-link" data-target="stores">المتاجر</a>
+        <a href="#orders" class="nav-link" data-target="orders">الطلبات</a>
+        <a href="#settings" class="nav-link" data-target="settings">الإعدادات</a>
+      </nav>
+      <button id="logout-btn" class="logout">تسجيل الخروج</button>
+    </aside>
+
+    <main class="content">
+  <header class="topbar">
+        <div>
+          <h1>لوحة الإدارة</h1>
+          <p class="muted">إدارة المتاجر والطلبات والتصدير</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="open-store-modal" class="primary">إضافة عميل</button>
+        </div>
+  </header>
+
+      <section id="dashboard" class="card" data-section="dashboard">
+        <h2>ملخص سريع</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">عدد المتاجر</span>
+            <strong id="stat-stores">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">عدد المنتجات</span>
+            <strong id="stat-products">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">عدد الطلبات</span>
+            <strong id="stat-orders">0</strong>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>آخر الطلبات</h3>
+            <div id="dashboard-recent-orders" class="list compact-list"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>نشاط المتاجر</h3>
+            <div id="dashboard-stores-summary" class="list compact-list"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>إجمالي قيمة الطلبات</h3>
+            <div id="dashboard-orders-total" class="stat-big">0 دينار</div>
+            <div class="muted">إجمالي قيمة جميع الطلبات المسجلة</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>آخر متجر تمت إضافته</h3>
+            <div id="dashboard-latest-store" class="list compact-list"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>الطلبات خلال 7 أيام</h3>
+            <div id="dashboard-orders-chart" class="chart"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>أكثر المتاجر طلبًا</h3>
+            <div id="dashboard-stores-chart" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stores" class="card is-hidden" data-section="stores">
+        <div class="section-header">
+          <h2>المتاجر</h2>
+          <div class="filters">
+            <input type="text" id="stores-search" placeholder="ابحث باسم المتجر أو الدومين" />
+            <select id="stores-sort" class="select">
+              <option value="newest">الأحدث</option>
+              <option value="orders">الأكثر طلبًا</option>
+              <option value="products">الأكثر منتجات</option>
+            </select>
+          </div>
+        </div>
+        <div id="stores-list" class="list"></div>
+      </section>
+
+      <section id="orders" class="card is-hidden" data-section="orders">
+        <div class="section-header">
+          <h2>الطلبات</h2>
+          <div class="filters">
+            <select id="orders-store-filter" class="select">
+              <option value="">كل المتاجر</option>
+            </select>
+            <button type="button" id="refresh-orders" class="secondary">تحديث</button>
+          </div>
+        </div>
+        <div id="orders-list" class="list"></div>
+      </section>
+
+      <section id="settings" class="card is-hidden" data-section="settings">
+        <h2>إعدادات عامة</h2>
+        <p class="muted">هذه الإعدادات تخص الشركة بالكامل، وتُستخدم كقيمة افتراضية لأي عميل لا يملك بياناته الخاصة.</p>
+        <form id="settings-form" class="form-grid">
+          <div class="form-row">
+            <label>توكن بوت التلغرام (افتراضي)</label>
+            <input type="text" name="telegramBotToken" placeholder="123456:ABCDEF..." />
+          </div>
+          <div class="form-row">
+            <label>رابط Google Sheets (افتراضي)</label>
+            <input type="text" name="companySheetsWebhook" placeholder="https://script.google.com/macros/s/..." />
+          </div>
+          <div class="form-row">
+            <button type="submit" class="primary">حفظ الإعدادات</button>
+            <span id="settings-status" class="muted"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="store-modal" class="modal hidden" style="display: none;">
+    <div class="modal-content modal-wide modal-templates">
+      <div class="modal-header">
+        <h3 id="store-modal-title">إضافة عميل</h3>
+        <button id="close-store-modal" class="ghost" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="store-form" class="wizard">
+        <div class="wizard-steps">
+          <span class="step active" data-step="1">١</span>
+          <span class="step" data-step="2">٢</span>
+          <span class="step" data-step="3">٣</span>
+          <span class="step" data-step="4">٤</span>
+          <span class="step" data-step="5">٥</span>
+        </div>
+        <div class="wizard-panel" data-panel="1">
+          <h4>اختر نوع المشروع</h4>
+          <div class="template-grid">
+            <label class="template-card">
+              <input type="radio" name="storeType" value="store" checked />
+              <div>
+                <strong>متجر إلكتروني</strong>
+                <div class="muted">منتجات + سلة + طلبات</div>
+              </div>
+            </label>
+            <label class="template-card">
+              <input type="radio" name="storeType" value="landing" />
+              <div>
+                <strong>صفحة هبوط</strong>
+                <div class="muted">محتوى تسويقي بدون منتجات</div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="wizard-panel hidden" data-panel="2">
+          <h4>اختر القالب</h4>
+          <div class="template-grid" id="template-grid">
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-basic/">
+              <input type="radio" name="template" value="store-basic" checked />
+              <div class="template-preview">
+                <iframe title="store-basic" src="/templates/store-basic/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>قالب خطوات الأساسي</strong>
+                <div class="muted">واجهة نظيفة وسريعة</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-basic/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-shop-homepage/">
+              <input type="radio" name="template" value="store-shop-homepage" />
+              <div class="template-preview">
+                <iframe title="store-shop-homepage" src="/templates/store-shop-homepage/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Shop Homepage</strong>
+                <div class="muted">عرض منتجات شبكي</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-shop-homepage/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-shop-item/">
+              <input type="radio" name="template" value="store-shop-item" />
+              <div class="template-preview">
+                <iframe title="store-shop-item" src="/templates/store-shop-item/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Shop Item</strong>
+                <div class="muted">منتج مميز + مشتريات</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-shop-item/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-modern-business/">
+              <input type="radio" name="template" value="store-modern-business" />
+              <div class="template-preview">
+                <iframe title="store-modern-business" src="/templates/store-modern-business/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Modern Business</strong>
+                <div class="muted">واجهة أعمال حديثة</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-modern-business/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-business-frontpage/">
+              <input type="radio" name="template" value="store-business-frontpage" />
+              <div class="template-preview">
+                <iframe title="store-business-frontpage" src="/templates/store-business-frontpage/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Business Frontpage</strong>
+                <div class="muted">صفحة رئيسية احترافية</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-business-frontpage/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="store" data-preview-url="/templates/store-heroic-features/">
+              <input type="radio" name="template" value="store-heroic-features" />
+              <div class="template-preview">
+                <iframe title="store-heroic-features" src="/templates/store-heroic-features/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Heroic Features</strong>
+                <div class="muted">تركيز على المزايا</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/store-heroic-features/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="landing" data-preview-url="/templates/landing-landing-page/">
+              <input type="radio" name="template" value="landing-landing-page" />
+              <div class="template-preview">
+                <iframe title="landing-landing-page" src="/templates/landing-landing-page/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Landing Page</strong>
+                <div class="muted">صفحة هبوط كلاسيكية</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/landing-landing-page/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="landing" data-preview-url="/templates/landing-creative/">
+              <input type="radio" name="template" value="landing-creative" />
+              <div class="template-preview">
+                <iframe title="landing-creative" src="/templates/landing-creative/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Creative</strong>
+                <div class="muted">تصميم إبداعي حديث</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/landing-creative/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="landing" data-preview-url="/templates/landing-agency/">
+              <input type="radio" name="template" value="landing-agency" />
+              <div class="template-preview">
+                <iframe title="landing-agency" src="/templates/landing-agency/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>Agency</strong>
+                <div class="muted">وكالة تسويق متكاملة</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/landing-agency/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="landing" data-preview-url="/templates/landing-new-age/">
+              <input type="radio" name="template" value="landing-new-age" />
+              <div class="template-preview">
+                <iframe title="landing-new-age" src="/templates/landing-new-age/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>New Age</strong>
+                <div class="muted">واجهة تطبيق حديثة</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/landing-new-age/">معاينة</button>
+            </label>
+            <label class="template-card" data-template-type="landing" data-preview-url="/templates/landing-one-page-wonder/">
+              <input type="radio" name="template" value="landing-one-page-wonder" />
+              <div class="template-preview">
+                <iframe title="landing-one-page-wonder" src="/templates/landing-one-page-wonder/" loading="lazy"></iframe>
+              </div>
+              <div>
+                <strong>One Page Wonder</strong>
+                <div class="muted">صفحة واحدة جذابة</div>
+              </div>
+              <button type="button" class="secondary preview-template" data-preview-url="/templates/landing-one-page-wonder/">معاينة</button>
+            </label>
+          </div>
+        </div>
+        <div class="wizard-panel hidden" data-panel="3">
+          <h4>تخصيص الهوية</h4>
+          <label>اسم المشروع
+            <input type="text" name="name" placeholder="متجر الأمل" required />
+        </label>
+          <label>Slug (اختياري)
+          <input type="text" name="slug" placeholder="almahl" />
+        </label>
+          <label>لون رئيسي
+            <input type="color" name="themeColor" value="#ff6b00" />
+        </label>
+          <label>الشعار (رفع صورة)
+          <input type="file" name="logoFile" accept="image/*" />
+        </label>
+          <label>سطر تعريفي
+            <input type="text" name="tagline" placeholder="أفضل منتجات مختارة" />
+          </label>
+        </div>
+        <div class="wizard-panel hidden" data-panel="4" data-skip="landing">
+          <h4>إضافة المنتجات</h4>
+          <div class="grid">
+            <label>اسم المنتج
+              <input type="text" id="temp-product-name" placeholder="منتج جديد" />
+            </label>
+            <label>السعر (دينار)
+              <input type="number" id="temp-product-price" min="0" step="500" />
+            </label>
+            <label>صورة المنتج
+              <input type="file" id="temp-product-image" accept="image/*" />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="temp-product-available" checked /> متوفر
+            </label>
+            <button type="button" id="add-temp-product" class="primary">إضافة للقائمة</button>
+          </div>
+          <div class="list compact-list" id="temp-products-list"></div>
+          <div class="list compact-list" id="existing-products-list"></div>
+        </div>
+        <div class="wizard-panel hidden" data-panel="5">
+          <h4>تحرير المحتوى</h4>
+          <label>العنوان الرئيسي
+            <input type="text" name="heroTitle" placeholder="حلول تسويقية واضحة" />
+          </label>
+          <label>الوصف الرئيسي
+            <input type="text" name="heroSubtitle" placeholder="خطط مخصصة حسب نشاطك التجاري" />
+          </label>
+          <label>نبذة مختصرة
+            <textarea name="description" rows="3" placeholder="اكتب نبذة عن المشروع والخدمات"></textarea>
+          </label>
+          <label>محتوى إضافي (HTML اختياري)
+            <textarea name="customHtml" rows="5" placeholder="<section>...</section>"></textarea>
+          </label>
+          <label>Telegram Chat ID
+            <input type="text" name="telegramChatId" placeholder="-123456789" />
+          </label>
+          <label>Telegram Bot Token (لكل عميل)
+            <input type="text" name="telegramBotToken" placeholder="123456:ABCDEF..." />
+          </label>
+          <label>Google Sheets Webhook
+            <input type="url" name="sheetsWebhook" placeholder="https://script.google.com/..." />
+        </label>
+        </div>
+        <div class="wizard-actions">
+          <button type="button" id="prev-step" class="secondary">رجوع</button>
+          <button type="button" id="next-step" class="primary">التالي</button>
+          <button type="submit" id="finish-step" class="primary hidden">حفظ</button>
+        </div>
+        <div id="store-status" class="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="template-preview-modal" class="modal hidden" style="display: none;">
+    <div class="modal-content modal-preview">
+      <div class="modal-header">
+        <h3>معاينة القالب</h3>
+        <button id="close-template-preview" class="ghost" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="template-preview-body">
+        <iframe id="template-preview-frame" title="Template Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="products-modal" class="modal hidden" style="display: none;">
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="products-modal-title">منتجات المتجر</h3>
+          <div class="muted" id="products-modal-subtitle"></div>
+        </div>
+        <button id="close-products-modal" class="ghost" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="product-form" class="grid">
+        <label>اسم المنتج
+          <input type="text" name="name" required />
+        </label>
+        <label>السعر (دينار)
+          <input type="number" name="price" min="0" step="500" required />
+        </label>
+        <label>صورة المنتج
+          <input type="file" name="imageFile" accept="image/*" />
+        </label>
+        <input type="hidden" name="imageUrlExisting" />
+        <label class="checkbox">
+          <input type="checkbox" name="available" checked /> متوفر
+        </label>
+        <button type="submit" class="primary">إضافة المنتج</button>
+      </form>
+      <div id="products-list" class="list"></div>
+    </div>
+  </div>
+
+  <script src="/admin/assets/app.js"></script>
+</body>
+</html>

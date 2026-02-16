@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="متجر إلكتروني احترافي من خطوات" />
+        <meta name="author" content="" />
+        <title>متجر احترافي</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+      <link rel="stylesheet" href="khtwat/store.css">
+  <link rel="stylesheet" href="khtwat/theme.css">
+</head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light kht-navbar">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#!">
+                    <img id="kht-store-logo" alt="Logo" style="width:36px;height:36px;object-fit:contain;" />
+                    <span id="kht-store-name">متجر</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#hero">الرئيسية</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#products-section">المنتجات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+                    </ul>
+                    <div class="d-flex">
+                        <button class="btn btn-outline-dark" type="button" id="kht-cart-toggle">
+                            <i class="bi-cart-fill me-1"></i>
+                            سلة
+                            <span class="badge bg-dark text-white ms-1 rounded-pill" id="kht-cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Header-->
+        <header id="hero" class="kht-hero">
+            <div class="container px-4 px-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6 text-white">
+                    <h1 class="display-4 fw-bolder" id="kht-hero-title">متجر احترافي</h1>
+                        <p class="lead fw-normal text-white-50 mb-4" id="kht-hero-subtitle">تسوق منتجات مختارة بعناية</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-primary btn-lg" href="#products-section">استعرض المنتجات</a>
+                            <button type="button" class="btn btn-outline-light btn-lg" id="kht-hero-contact">تواصل معنا</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="kht-hero-card">
+                            <h5 class="fw-bold mb-2">لماذا تختارنا؟</h5>
+                            <p class="mb-3" id="kht-store-description">منتجات موثوقة، توصيل سريع، وتجربة شراء سهلة.</p>
+                            <div class="kht-hero-meta">
+                                <span>ضمان جودة</span>
+                                <span>توصيل سريع</span>
+                                <span>دعم مباشر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Features -->
+        <section id="features" class="py-5 bg-light">
+            <div class="container px-4 px-lg-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">مميزاتنا</h2>
+                    <p class="text-muted">كل ما يحتاجه العميل لشراء سريع وواثق.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="kht-feature-card">
+                            <i class="bi bi-bag-check text-primary"></i>
+                            <h5>منتجات منتقاة</h5>
+                            <p class="text-muted">اختيار دقيق للمنتجات التي تناسب جمهورك.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="kht-feature-card">
+                            <i class="bi bi-truck text-primary"></i>
+                            <h5>توصيل سريع</h5>
+                            <p class="text-muted">إدارة طلبات دقيقة وتحديثات واضحة.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="kht-feature-card">
+                            <i class="bi bi-headset text-primary"></i>
+                            <h5>دعم مباشر</h5>
+                            <p class="text-muted">تواصل فوري مع فريق خدمة العملاء.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Products -->
+        <section id="products-section" class="py-5">
+            <div class="container px-4 px-lg-5">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">المنتجات</h2>
+                        <p class="text-muted mb-0">أضف منتجاتك بسرعة من لوحة التحكم.</p>
+                    </div>
+                    <button class="btn btn-outline-primary" type="button" id="kht-cart-toggle-secondary">عرض السلة</button>
+                </div>
+                <div id="kht-products" class="row gx-4 gx-lg-5 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 justify-content-center"></div>
+            </div>
+        </section>
+        <!-- About -->
+        <section id="about" class="py-5 bg-light">
+            <div class="container px-4 px-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold">من نحن</h2>
+                        <p class="text-muted mb-0">نوفر تجربة تسوق متكاملة مع لوحة إدارة سهلة وربط مباشر للطلبات.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="kht-stat-grid">
+                            <div>
+                                <h4>+500</h4>
+                                <span>طلب شهري</span>
+                            </div>
+                            <div>
+                                <h4>+120</h4>
+                                <span>منتج نشط</span>
+                            </div>
+                            <div>
+                                <h4>24/7</h4>
+                                <span>دعم العملاء</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="py-4 bg-dark">
+            <div class="container text-center text-white">
+                <p class="m-0">© <span id="kht-footer-name">متجر</span> - جميع الحقوق محفوظة</p>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    <aside id="kht-cart" class="kht-cart">
+        <div class="kht-cart-header">
+            <h4>سلة المشتريات</h4>
+            <button id="kht-cart-close" class="btn btn-light">إغلاق</button>
+        </div>
+        <div id="kht-cart-items"></div>
+        <div class="kht-cart-summary">الإجمالي: <span id="kht-cart-total">0</span> دينار</div>
+        <form id="kht-checkout-form" class="mt-3">
+            <h5>بيانات الطلب</h5>
+            <input type="text" name="name" class="form-control mb-2" placeholder="الاسم الكامل" required />
+            <input type="tel" name="phone" class="form-control mb-2" placeholder="رقم الهاتف" required />
+            <input type="text" name="address" class="form-control mb-2" placeholder="العنوان" required />
+            <textarea name="notes" class="form-control mb-2" placeholder="ملاحظات إضافية"></textarea>
+            <button type="submit" class="btn btn-primary w-100 kht-btn-primary">إرسال الطلب</button>
+            <div id="kht-checkout-status" class="kht-muted mt-2"></div>
+        </form>
+    </aside>
+  <script src="khtwat/store.js"></script>
+</body>
+</html>
+
+
